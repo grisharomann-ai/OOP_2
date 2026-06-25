@@ -1,0 +1,101 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Music.MainWindow"
+        Title="Музыкальные инструменты"
+        Width="1000" Height="700"
+        Background="White">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Margin="10" Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="Цвет фона:" VerticalAlignment="Center"/>
+            <ComboBox x:Name="CmbColor" Width="100" SelectedIndex="0">
+                <ComboBoxItem>Белый</ComboBoxItem>
+                <ComboBoxItem>Голубой</ComboBoxItem>
+                <ComboBoxItem>Зелёный</ComboBoxItem>
+                <ComboBoxItem>Серый</ComboBoxItem>
+            </ComboBox>
+            <Button x:Name="BtnLoad" Content="Загрузить" Width="100"/>
+            <Button x:Name="BtnAdd" Content="Добавить" Width="100"/>
+            <Button x:Name="BtnUpdate" Content="Обновить" Width="100"/>
+            <Button x:Name="BtnDelete" Content="Удалить" Width="100"/>
+            <Button x:Name="BtnActions" Content="Вызвать методы" Width="120" Background="#6f42c1" Foreground="White"/>
+            <TextBlock x:Name="StatusBar" Text="Готово" VerticalAlignment="Center" Margin="10,0,0,0" Foreground="Green"/>
+        </StackPanel>
+
+        <Grid ColumnDefinitions="*, 380" Margin="10">
+            <Border Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="5">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Список инструментов" FontWeight="Bold" Margin="0,0,0,10"/>
+                    <ListBox x:Name="InstrumentsList" Margin="0,0,0,5"/>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="5" Padding="10" Margin="10,0,0,0">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Редактирование инструмента" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center"/>
+
+                    <TextBox x:Name="TxtName" Watermark="Название инструмента"/>
+                    <TextBlock x:Name="ErrorName" Foreground="Red" IsVisible="False" FontSize="11"/>
+
+                    <TextBox x:Name="TxtBrand" Watermark="Бренд"/>
+                    <TextBlock x:Name="ErrorBrand" Foreground="Red" IsVisible="False" FontSize="11"/>
+
+                    <TextBox x:Name="TxtYear" Watermark="Год выпуска"/>
+                    <TextBlock x:Name="ErrorYear" Foreground="Red" IsVisible="False" FontSize="11"/>
+
+                    <!-- НОВОЕ ПОЛЕ: тип инструмента (струнный, клавишный, духовой, ударный) -->
+                    <TextBox x:Name="TxtType" Watermark="Тип (струнный/клавишный/духовой/ударный)"/>
+                    <TextBlock x:Name="ErrorType" Foreground="Red" IsVisible="False" FontSize="11"/>
+
+                    <!-- Выбор типа инструмента (аналог/цифра) -->
+                    <Border BorderBrush="#CCC" BorderThickness="1" CornerRadius="5" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Тип инструмента:" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <RadioButton x:Name="RbAnalog" Content="Аналоговый" IsChecked="True"/>
+                                <RadioButton x:Name="RbDigital" Content="Цифровой"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Аналоговые параметры -->
+                    <Border x:Name="AnalogPanel" BorderBrush="#CCC" BorderThickness="1" CornerRadius="5" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Аналоговые параметры:" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBox x:Name="TxtCount" Watermark="Количество струн/клавиш"/>
+                            <TextBox x:Name="TxtTuning" Watermark="Строй (EADGBE)" Margin="0,5,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Цифровые параметры -->
+                    <Border x:Name="DigitalPanel" BorderBrush="#CCC" BorderThickness="1" CornerRadius="5" Padding="10" IsVisible="False">
+                        <StackPanel>
+                            <TextBlock Text="Цифровые параметры:" FontWeight="Bold" Margin="0,0,0,10"/>
+                            <TextBlock Text="Модуляция:" Margin="0,0,0,5"/>
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <RadioButton x:Name="RbModYes" Content="Есть"/>
+                                <RadioButton x:Name="RbModNo" Content="Нет" IsChecked="True"/>
+                            </StackPanel>
+                            <TextBlock Text="Фильтр:" Margin="0,10,0,5"/>
+                            <ComboBox x:Name="CmbFilter" Width="200">
+                                <ComboBoxItem>Нет</ComboBoxItem>
+                                <ComboBoxItem>Low-pass</ComboBoxItem>
+                                <ComboBoxItem>High-pass</ComboBoxItem>
+                                <ComboBoxItem>Band-pass</ComboBoxItem>
+                                <ComboBoxItem>Notch</ComboBoxItem>
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="#F0F0F0" CornerRadius="5" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Информация:" FontWeight="Bold"/>
+                            <TextBlock x:Name="LblInfo" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock x:Name="ErrorMessage" Foreground="Red" IsVisible="False" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>
